@@ -7,6 +7,7 @@ const getAuthHeader = () => {
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
+
 export const pokemonService = {
   getAllPokemons: async () => {
     const response = await axios.get(API_URL);

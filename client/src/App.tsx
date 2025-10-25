@@ -7,7 +7,7 @@ import Zones from "./pages/Zone/Zones";
 import AdminDashboard from "./admin/AdminDashboard";
 import Private from "./components/Protect";
 import Auth from "./pages/Auth/Auth";
-
+import PokemonContext from "./admin/context/pokemonContext";
 const App: React.FC = () => {
   return (
     <BrowserRouter>
@@ -17,12 +17,15 @@ const App: React.FC = () => {
         <Route path="/trainers" element={<Trainers />} />
         <Route path="/zones" element={<Zones />} />
         <Route path="/auth" element={<Auth />} />
+
         <Route
           path="/admin"
           element={
-            <Private>
-              <AdminDashboard />
-            </Private>
+            <PokemonContext>
+              <Private>
+                <AdminDashboard />
+              </Private>
+            </PokemonContext>
           }
         />
       </Routes>

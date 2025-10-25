@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState , useContext } from "react";
 import { pokemonService } from "../services/pokemonService";
 import { trainerService } from "../services/trainerService";
 import type { Pokemon, Trainer, Zone } from "../Types";
+import { Pokemonc } from "./context/pokemonContext";
 
 const PokemonAdmin: React.FC = () => {
-  const [pokemons, setPokemons] = useState<Pokemon[]>([]);
+const context = useContext(Pokemonc)
+
+const {pokemons , setpokemons} = context 
+
   const [trainers, setTrainers] = useState<Trainer[]>([]);
   const [zones, setZones] = useState<Zone[]>([]);
   const [newPokemon, setNewPokemon] = useState({
@@ -16,6 +20,8 @@ const PokemonAdmin: React.FC = () => {
     imageUrl: "",
   });
   const [editingPokemonId, setEditingPokemonId] = useState<string | null>(null);
+
+
 
   const data = async () => {
     try {
@@ -29,11 +35,8 @@ const PokemonAdmin: React.FC = () => {
     }
   };
   useEffect(() => {
-    const fetchAll = async () => {
-      setPokemons(await pokemonService.getAllPokemons());
-      data();
-    };
-    fetchAll();
+
+       data();
   }, []);
 
   const handleAdd = async () => {
@@ -52,7 +55,7 @@ const PokemonAdmin: React.FC = () => {
         zone: "",
         imageUrl: "",
       });
-      setPokemons(await pokemonService.getAllPokemons());
+      setpokemons(await pokemonService.getAllPokemons());
     } catch (err) {
       console.error(err);
     }
@@ -72,7 +75,7 @@ const PokemonAdmin: React.FC = () => {
 
   const handleDelete = async (id: string) => {
     await pokemonService.deletePokemon(id);
-    setPokemons(await pokemonService.getAllPokemons());
+    setpokemons(await pokemonService.getAllPokemons());
   };
 
   return (
@@ -149,7 +152,7 @@ const PokemonAdmin: React.FC = () => {
       </div>
 
       <ul>
-        {pokemons.map((p) => (
+        {pokemons  && pokemons.map((p) => (
           <li key={p._id}>
             {p.name} (Lvl {p.level}) [{p.types.join(", ")}]{" "}
             <button onClick={() => handleEdit(p)}>Edit</button>

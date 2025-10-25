@@ -4,12 +4,14 @@ import PokemonAdmin from "./PokemonAdmin";
 import ZoneAdmin from "./ZoneAdmin";
 import TrainerAdmin from "./TrainerAdmin";
 import UserAdmin from "./UserAdmin";
+import AdminChart from "./AdminChart";
 
 const TABS = {
   pokemons: { label: "Pokémons", component: <PokemonAdmin /> },
   zones: { label: "Zones", component: <ZoneAdmin /> },
   trainers: { label: "Trainers", component: <TrainerAdmin /> },
   users: { label: "Users", component: <UserAdmin /> },
+    chart: { label: "chart", component: <AdminChart /> },
 };
 
 const AdminDashboard: React.FC = () => {
